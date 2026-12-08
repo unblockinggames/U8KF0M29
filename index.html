@@ -212,7 +212,7 @@ main {
   flex-wrap: wrap;
 }
 
-.back-btn, .new-tab, .fullscreen-btn {
+.back-btn, .fullscreen-btn {
   border: 1px solid #444;
   background: #17171d;
   color: white;
@@ -227,15 +227,6 @@ main {
 .back-btn:hover, .fullscreen-btn:hover {
   background: #29232a;
   border-color: #ed263d;
-}
-
-.new-tab {
-  background: #ed263d;
-  border-color: #ed263d;
-}
-
-.new-tab:hover {
-  background: #ff5268;
 }
 
 .frame-wrap {
@@ -440,11 +431,6 @@ footer {
           full screen
         </button>
 
-        <a id="newTab" class="new-tab"
-          href="#" target="_blank" rel="noopener noreferrer">
-          open new tab
-        </a>
-
       </div>
     </div>
 
@@ -490,7 +476,6 @@ function launchGame(name, url) {
   player.style.display = "block";
 
   document.getElementById("gameTitle").textContent = name;
-  document.getElementById("newTab").href = url;
 
   loading.classList.add("show");
 
