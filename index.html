@@ -1,329 +1,90 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Blocked</title>
+<title>Nexus</title>
 
 <style>
-* {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
-}
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:#08080b;color:white;font-family:Arial,sans-serif;min-height:100vh}
+header{height:75px;display:flex;align-items:center;justify-content:space-between;padding:0 6%;background:#101014;border-bottom:1px solid #292027}
+.logo{font-size:27px;font-weight:900;letter-spacing:3px}
+.logo span{color:#ed263d}
+.header-label{color:#999;font-size:12px;letter-spacing:2px}
+main{max-width:1450px;margin:auto;padding:35px 5%}
+.heading{margin-bottom:30px}
+.heading small{color:#ff4058;letter-spacing:4px;font-weight:bold}
+.heading h1{font-size:clamp(35px,5vw,55px);margin:12px 0}
+.heading h3{font-size:30px;margin-top:12px}
+.heading p{color:#999;font-size:14px}
+.site-tabs{display:flex;gap:10px;padding:18px 5% 0;max-width:1450px;margin:auto}
+.site-tab{border:1px solid #38232a;background:#15151b;color:#aaa;padding:11px 18px;border-radius:9px 9px 0 0;cursor:pointer;font-weight:bold}
+.site-tab.active{color:#fff;background:#ed263d;border-color:#ed263d}
+.games{display:grid;grid-template-columns:repeat(2,1fr);gap:22px}
+.game{height:280px;position:relative;overflow:hidden;border-radius:17px;border:1px solid #38232a;background-size:cover;background-position:center;cursor:pointer;transition:.3s}
+.game:hover{transform:translateY(-6px) scale(1.01);border-color:#ed263d;box-shadow:0 15px 40px #ed263d30}
+.game::before{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(0,0,0,.97),rgba(0,0,0,.08))}
+.game-info{position:absolute;bottom:23px;left:24px;right:24px;z-index:2}
+.game-info h2{font-size:25px;margin-bottom:7px}
+.game-info p{color:#ccc;font-size:12px;margin-bottom:16px}
+.play{display:inline-block;background:#ed263d;color:white;border:0;border-radius:7px;padding:12px 21px;font-size:12px;font-weight:bold;cursor:pointer}
+.play:hover{background:#ff5268}
+.geometrydash{background-image:url("https://tse4.mm.bing.net/th/id/OIP.NMqh5-JMSNJIn4p5VqTFWAAAAA?r=0&rs=1&pid=ImgDetMain&o=7&rm=3")}
+.baldi{background-image:url("https://cdn.akamai.steamstatic.com/steam/apps/1275890/ss_63c5546e4553448ec804181df440ee78b19e0133.1920x1080.jpg")}
+.gorilla{background-image:url("https://www.vice.com/wp-content/uploads/sites/2/2024/11/Gorilla-Tag-Monke-Waypoint.jpg?resize=2000%2C1028")}
+.leathalAPE{background-image:url("https://tse2.mm.bing.net/th/id/OIP.7OP_6Vln7xkOHO_d4EaBMgHaEK?r=0&rs=1&pid=ImgDetMain&o=7&rm=3")}
+.cuphead{background-image:url("https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/268910/ss_9f9f6f5d6e4a4a5d7a8f9b0c2d4e6f8a.1920x1080.jpg")}
+.deltarune{background-image:url("https://tse4.mm.bing.net/th/id/OIP.abUKVPSWcYqpvT1a3adO4wHaEK?r=0&rs=1&pid=ImgDetMain&o=7&rm=3")}
+.minecraft{background-image:url("https://eu-images.contentstack.com/v3/assets/blt740a130ae3c5d529/blt5ef4bf84b6908f30/67ace1e4cd588ec415104f7f/minecraft.jpg?width=1280&auto=webp&quality=95&format=jpg")}
+.gilla{background-image:url("https://playgamor.com/app/uploads/2026/12/gilla-vrgame.jpg")}
+.gta5{background-image:url("https://tse2.mm.bing.net/th/id/OIP.P7W6XR0rB1MWKWDM6saA2gHaEK?r=0&rs=1&pid=ImgDetMain&o=7&rm=3")}
 
-body {
-  background: #08080b;
-  color: white;
-  font-family: Arial, sans-serif;
-  min-height: 100vh;
-}
+/* Game player */
+#playerSection{display:none;margin-top:35px}
+.player-top{display:flex;align-items:center;justify-content:space-between;gap:15px;flex-wrap:wrap;margin-bottom:15px}
+.player-top h2{font-size:22px}
+.player-buttons{display:flex;gap:9px;flex-wrap:wrap}
+.back-btn,.fullscreen-btn{border:1px solid #444;background:#17171d;color:white;padding:11px 15px;border-radius:7px;cursor:pointer;font-size:12px}
+.frame-wrap{position:relative;width:100%;height:75vh;min-height:450px;background:#000;border:1px solid #3a2028;border-radius:12px;overflow:hidden}
+.frame-wrap:fullscreen{width:100%;height:100%;border:0;border-radius:0}
+#gameFrame{width:100%;height:100%;border:0;display:block}
+.loading{position:absolute;inset:0;display:none;align-items:center;justify-content:center;flex-direction:column;gap:14px;background:#08080b;z-index:3;pointer-events:none}
+.loading.show{display:flex}
+.spinner{width:37px;height:37px;border:3px solid #333;border-top-color:#ed263d;border-radius:50%;animation:spin .8s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.loading span,.notice{color:#aaa;font-size:12px}
+.notice{margin-top:12px;line-height:1.6}
 
-header {
-  height: 75px;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding: 0 6%;
-  background: #101014;
-  border-bottom: 1px solid #292027;
-}
+/* Browser */
+#browserSection{display:none;padding:28px 0 45px}
+.browser-toolbar{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+.browser-toolbar input{flex:1;min-width:180px;background:#15151b;color:white;border:1px solid #444;border-radius:8px;padding:12px 14px;outline:none}
+.browser-toolbar button,.browser-add{background:#17171d;color:white;border:1px solid #444;border-radius:8px;padding:10px 14px;cursor:pointer}
+.browser-toolbar button:hover,.browser-add:hover{border-color:#ed263d}
+#browserWorkspace{border:1px solid #3a2028;border-radius:12px;overflow:hidden;background:#09090d}
+.browser-tabbar{display:flex;align-items:center;gap:7px;padding:8px;background:#111116;overflow-x:auto}
+.browser-tab{display:flex;align-items:center;gap:10px;min-width:115px;max-width:210px;padding:10px 12px;border:1px solid #383039;border-radius:8px;background:#1a191f;color:#bbb;cursor:pointer}
+.browser-tab.active{background:#ed263d;border-color:#ed263d;color:white}
+.tab-name{overflow:hidden;text-overflow:ellipsis;flex:1;white-space:nowrap}
+.tab-close{background:transparent;border:0;color:inherit;cursor:pointer;font-size:17px}
+.browser-add{font-size:20px;padding:5px 13px;flex-shrink:0}
+.browser-views{position:relative;height:75vh;min-height:450px;background:#000}
+.browser-view{position:absolute;inset:0;width:100%;height:100%;border:0;background:white;display:none}
+.browser-view.active{display:block}
+#browserWorkspace:fullscreen{width:100%;height:100%;border:0;border-radius:0;display:flex;flex-direction:column}
+#browserWorkspace:fullscreen .browser-views{flex:1;height:auto;min-height:0}
+.browser-note{color:#888;font-size:11px;line-height:1.6;margin-top:10px}
+footer{text-align:center;padding:30px;color:#555;font-size:11px}
 
-.logo {
-  font-size: 27px;
-  font-weight: 900;
-  letter-spacing: 3px;
-}
-
-.logo span { color: #ed263d; }
-
-.header-label {
-  color: #999;
-  font-size: 12px;
-  letter-spacing: 2px;
-}
-
-main {
-  max-width: 1450px;
-  margin: auto;
-  padding: 45px 5%;
-}
-
-.heading { margin-bottom: 30px; }
-
-.heading small {
-  color: #ff4058;
-  letter-spacing: 4px;
-  font-weight: bold;
-}
-
-.heading h1 {
-  font-size: clamp(35px, 5vw, 55px);
-  margin: 12px 0;
-}
-
-.heading p {
-  color: #999;
-  font-size: 14px;
-}
-
-.games {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 22px;
-}
-
-.game {
-  height: 280px;
-  position: relative;
-  overflow: hidden;
-  border-radius: 17px;
-  border: 1px solid #38232a;
-  background-size: cover;
-  background-position: center;
-  cursor: pointer;
-  transition: transform .35s ease, border-color .35s ease,
-              box-shadow .35s ease;
-}
-
-.game:hover {
-  transform: translateY(-6px) scale(1.01);
-  border-color: #ed263d;
-  box-shadow: 0 15px 40px #ed263d30;
-}
-
-.game::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(
-    0deg,
-    rgba(0,0,0,.97),
-    rgba(0,0,0,.08) 100%
-  );
-  transition: background .3s ease;
-}
-
-.game:hover::before {
-  background: linear-gradient(
-    0deg,
-    rgba(0,0,0,.98),
-    rgba(0,0,0,.25)
-  );
-}
-
-.game-info {
-  position: absolute;
-  bottom: 23px;
-  left: 24px;
-  right: 24px;
-  z-index: 2;
-}
-
-.game-info h2 {
-  font-size: 25px;
-  margin-bottom: 7px;
-}
-
-.game-info p {
-  color: #ccc;
-  font-size: 12px;
-  margin-bottom: 16px;
-}
-
-.play {
-  display: inline-block;
-  background: #ed263d;
-  color: white;
-  border: none;
-  border-radius: 7px;
-  padding: 12px 21px;
-  font-size: 12px;
-  font-weight: bold;
-  cursor: pointer;
-  transition: .25s;
-}
-
-.play:hover {
-  background: #ff5268;
-  transform: scale(1.04);
-}
-
-/* Game backgrounds */
-
-.geometrydash {
-  background-image: url("https://tse4.mm.bing.net/th/id/OIP.NMqh5-JMSNJIn4p5VqTFWAAAAA?r=0&rs=1&pid=ImgDetMain&o=7&rm=3");
-}
-
-.baldi {
-  background-image: url("https://cdn.akamai.steamstatic.com/steam/apps/1275890/ss_63c5546e4553448ec804181df440ee78b19e0133.1920x1080.jpg?t=1666983882");
-}
-  
-.gorilla {
-  background-image: url("https://www.vice.com/wp-content/uploads/sites/2/2024/11/Gorilla-Tag-Monke-Waypoint.jpg?resize=2000%2C1028");
-}
-
-.leathalAPE {
-  background-image: url("https://tse2.mm.bing.net/th/id/OIP.7OP_6Vln7xkOHO_d4EaBMgHaEK?r=0&rs=1&pid=ImgDetMain&o=7&rm=3");
-}
-.cuphead {
-  background-image: url("data:image/webp;base64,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");
-}
-.deltarune {
-  background-image: url("https://tse4.mm.bing.net/th/id/OIP.abUKVPSWcYqpvT1a3adO4wHaEK?r=0&rs=1&pid=ImgDetMain&o=7&rm=3");
-}
-
-.minecraft {
-  background-image: url("https://eu-images.contentstack.com/v3/assets/blt740a130ae3c5d529/blt5ef4bf84b6908f30/67ace1e4cd588ec415104f7f/minecraft.jpg?width=1280&auto=webp&quality=95&format=jpg&disable=upscale");
-}
-
-.gilla {
-  background-image: url("https://playgamor.com/app/uploads/2026/12/gilla-vrgame.jpg");
-}
-  
-.gta5 {
-  background-image: url("https://tse2.mm.bing.net/th/id/OIP.P7W6XR0rB1MWKWDM6saA2gHaEK?r=0&rs=1&pid=ImgDetMain&o=7&rm=3");
-}
-
-/* Player */
-
-#playerSection {
-  display: none;
-  margin-top: 35px;
-  animation: fadeIn .4s ease;
-}
-
-@keyframes fadeIn {
-  from { opacity: 0; transform: translateY(12px); }
-  to { opacity: 1; transform: translateY(0); }
-}
-
-.player-top {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 15px;
-  flex-wrap: wrap;
-  margin-bottom: 15px;
-}
-
-.player-top h2 { font-size: 22px; }
-
-.player-buttons {
-  display: flex;
-  gap: 9px;
-  flex-wrap: wrap;
-}
-
-.back-btn, .fullscreen-btn {
-  border: 1px solid #444;
-  background: #17171d;
-  color: white;
-  padding: 11px 15px;
-  border-radius: 7px;
-  cursor: pointer;
-  text-decoration: none;
-  font-size: 12px;
-  transition: .2s;
-}
-
-.back-btn:hover, .fullscreen-btn:hover {
-  background: #29232a;
-  border-color: #ed263d;
-}
-
-.frame-wrap {
-  position: relative;
-  width: 100%;
-  height: 75vh;
-  min-height: 450px;
-  background: #000;
-  border: 1px solid #3a2028;
-  border-radius: 12px;
-  overflow: hidden;
-  transition: border-color .3s;
-}
-
-.frame-wrap:fullscreen {
-  width: 100%;
-  height: 100%;
-  border: none;
-  border-radius: 0;
-  background: #000;
-}
-
-#gameFrame {
-  width: 100%;
-  height: 100%;
-  border: none;
-  display: block;
-  background: #000;
-}
-
-.loading {
-  position: absolute;
-  inset: 0;
-  display: none;
-  align-items: center;
-  justify-content: center;
-  flex-direction: column;
-  gap: 14px;
-  background: #08080b;
-  z-index: 3;
-  pointer-events: none;
-}
-
-.loading.show { display: flex; }
-
-.spinner {
-  width: 37px;
-  height: 37px;
-  border: 3px solid #333;
-  border-top-color: #ed263d;
-  border-radius: 50%;
-  animation: spin .8s linear infinite;
-}
-
-@keyframes spin {
-  to { transform: rotate(360deg); }
-}
-
-.loading span {
-  color: #aaa;
-  font-size: 12px;
-}
-
-.notice {
-  color: #888;
-  font-size: 11px;
-  margin-top: 12px;
-  line-height: 1.6;
-}
-
-footer {
-  text-align: center;
-  padding: 30px;
-  color: #555;
-  font-size: 11px;
-}
-
-@media(max-width: 700px) {
-  .games { grid-template-columns: 1fr; }
-
-  .game { height: 240px; }
-
-  main { padding: 30px 17px; }
-
-  .frame-wrap {
-    height: 65vh;
-    min-height: 350px;
-  }
-
-  .player-top {
-    align-items: flex-start;
-    flex-direction: column;
-  }
+@media(max-width:700px){
+ .games{grid-template-columns:1fr}
+ .game{height:240px}
+ main{padding:30px 17px}
+ .frame-wrap{height:65vh;min-height:350px}
+ .player-top{align-items:flex-start;flex-direction:column}
+ .site-tabs{padding-left:17px;padding-right:17px}
+ .browser-views{height:65vh;min-height:350px}
 }
 </style>
 </head>
@@ -335,8 +96,12 @@ footer {
   <div class="header-label">best gaming site oat. XD</div>
 </header>
 
-<main>
+<nav class="site-tabs">
+  <button class="site-tab active" id="gamesTab" onclick="showSection('games')">Games</button>
+  <button class="site-tab" id="browserTab" onclick="showSection('browser')">Browser</button>
+</nav>
 
+<main>
   <div class="heading">
     <small>NEXUS</small>
     <h3>enjoy this gaming bs site :D</h3>
@@ -344,8 +109,7 @@ footer {
 
   <div class="games" id="games">
 
-    <div class="game geometrydash"
-      onclick="launchGame('Geometry Dash','https://unblockinggames.github.io/Geometry-Dash/')">
+    <div class="game geometrydash" onclick="launchGame('Geometry Dash','https://unblockinggames.github.io/Geometry-Dash/')">
       <div class="game-info">
         <h2>Geometry Dash</h2>
         <p>Has nothing to do with geometry btw. LOL</p>
@@ -353,8 +117,7 @@ footer {
       </div>
     </div>
 
-    <div class="game baldi"
-      onclick="launchGame('Baldi’s Basics','https://storage.boolonx.com/baldiweb/index.html')">
+    <div class="game baldi" onclick="launchGame('Baldi’s Basics','https://storage.boolonx.com/baldiweb/index.html')">
       <div class="game-info">
         <h2>Baldi's Basics</h2>
         <p>so collect notebooks and escape the school</p>
@@ -362,8 +125,7 @@ footer {
       </div>
     </div>
 
-    <div class="game gorilla"
-      onclick="launchGame('Gorilla Tag PC','https://gtagwebstorage.boolonx.com/index.html')">
+    <div class="game gorilla" onclick="launchGame('Gorilla Tag PC','https://gtagwebstorage.boolonx.com/index.html')">
       <div class="game-info">
         <h2>Gorilla Tag PC</h2>
         <p>Climb, swing, and tag your friends.</p>
@@ -371,8 +133,7 @@ footer {
       </div>
     </div>
 
-    <div class="game leathalAPE"
-      onclick="launchGame('Leathal APE','https://randomdevpler-lang.github.io/LeathalApe/')">
+    <div class="game leathalAPE" onclick="launchGame('Leathal APE','https://randomdevpler-lang.github.io/LeathalApe/')">
       <div class="game-info">
         <h2>Leathal Ape</h2>
         <p>Just gtag fangame horror WORKING MULTIPLAYER</p>
@@ -380,45 +141,39 @@ footer {
       </div>
     </div>
 
-    <div class="game cuphead"
-      onclick="launchGame('Cuphead','https://randomdevpler-lang.github.io/CupHead/')">
+    <div class="game cuphead" onclick="launchGame('Cuphead','https://randomdevpler-lang.github.io/CupHead/')">
       <div class="game-info">
         <h2>Cuphead</h2>
-        <p>Fight your way through a series of challenging bosses in this run-and-gun action game. TAKES A WHILE TO LOAD</p>
+        <p>Fight your way through challenging bosses. TAKES A WHILE TO LOAD</p>
         <button class="play">play</button>
       </div>
     </div>
 
-    <div class="game deltarune"
-      onclick="launchGame('deltarune','https://byalvaro19.github.io/deltarune/')">
+    <div class="game deltarune" onclick="launchGame('Deltarune','https://byalvaro19.github.io/deltarune/')">
       <div class="game-info">
         <h2>Deltarune</h2>
-        <p>Fight your way through a series of challenging bosses in this run-and-gun action game. TAKES A WHILE TO LOAD</p>
+        <p>Explore and fight your way through Deltarune.</p>
         <button class="play">play</button>
       </div>
     </div>
 
-    <div class="game minecraft"
-      onclick="launchGame('Minecraft','https://sciencekids.online/minecraft/')"> 
+    <div class="game minecraft" onclick="launchGame('Minecraft','https://sciencekids.online/minecraft/')">
       <div class="game-info">
         <h2>Minecraft</h2>
-        <p>Some blocky game with surival, creative or explore! . TAKES A WHILE TO LOAD</p>
+        <p>Some blocky game with survival, creative or explore!</p>
         <button class="play">play</button>
       </div>
     </div>
 
-
-    <div class="game gilla"
-      onclick="launchGame('Gilla','https://gillawebxr.pages.dev/')"> 
+    <div class="game gilla" onclick="launchGame('Gilla','https://gillawebxr.pages.dev/')">
       <div class="game-info">
         <h2>Gilla</h2>
-        <p>GILLA is a multiplayer VR horror game where you play as an ape. There's no walking with a stick: push off the floor and walls with your arms to run, climb and leap.</p>
+        <p>GILLA is a multiplayer VR horror game where you play as an ape.</p>
         <button class="play">play</button>
       </div>
     </div>
 
-    <div class="game gta5"
-      onclick="launchGame('Gta 5','https://unblockinggames.github.io/SchoolKhan/')"> 
+    <div class="game gta5" onclick="launchGame('GTA 5','https://unblockinggames.github.io/SchoolKhan/')">
       <div class="game-info">
         <h2>Grand Theft Auto</h2>
         <p>How should i even describe this?</p>
@@ -426,55 +181,57 @@ footer {
       </div>
     </div>
 
-  </div> 
-
+  </div>
 
   <section id="playerSection">
-
     <div class="player-top">
       <h2 id="gameTitle">Now Playing</h2>
-
       <div class="player-buttons">
-
-        <button class="back-btn" onclick="closeGame()">
-          return to library
-        </button>
-
-        <button class="fullscreen-btn" onclick="toggleFullscreen()">
-          full screen
-        </button>
-
+        <button class="back-btn" onclick="closeGame()">return to library</button>
+        <button class="fullscreen-btn" onclick="toggleGameFullscreen()">full screen</button>
       </div>
     </div>
 
     <div class="frame-wrap" id="frameWrap">
-
       <div class="loading" id="loading">
         <div class="spinner"></div>
         <span>loading..</span>
       </div>
-
-      <iframe
-        id="gameFrame"
-        src="about:blank"
-        allow="fullscreen; autoplay; gamepad; keyboard-map"
-        allowfullscreen>
-      </iframe>
-
+      <iframe id="gameFrame" src="about:blank" allow="fullscreen; autoplay; gamepad; keyboard-map" allowfullscreen></iframe>
     </div>
 
-
-    <p class="notice">
-      if the game doesnt load, game is most likey not working or blocked, dw tho theres more games to play! :D
-    </p>
-
+    <p class="notice">if the game doesnt load, game is most likely not working or blocked, dw tho theres more games to play! :D</p>
   </section>
 
+  <section id="browserSection">
+    <div class="heading">
+      <small>NEXUS BROWSER</small>
+      <h1>Browse the web</h1>
+      <p>Search Bing or enter a website address.</p>
+    </div>
+
+    <div class="browser-toolbar">
+      <button onclick="browserBack()" title="Back">←</button>
+      <button onclick="browserForward()" title="Forward">→</button>
+      <button onclick="browserReload()" title="Reload">↻</button>
+      <input id="browserAddress" type="text" placeholder="Search Bing or enter a website URL" autocomplete="off" onkeydown="if(event.key==='Enter')navigateBrowser()">
+      <button onclick="navigateBrowser()">Go</button>
+      <button onclick="browserHome()">Home</button>
+      <button id="browserFullscreenButton" onclick="toggleBrowserFullscreen()">Full screen</button>
+    </div>
+
+    <div id="browserWorkspace">
+      <div class="browser-tabbar" id="browserTabbar">
+        <button class="browser-add" onclick="newBrowserTab()" title="New tab">+</button>
+      </div>
+      <div class="browser-views" id="browserViews"></div>
+    </div>
+
+    <p class="browser-note">Some websites block proxy access or embedding. Google may still show reCAPTCHA. Avoid signing into sensitive accounts through a third-party proxy.</p>
+  </section>
 </main>
 
-<footer>
-  nexus - not a gaming site TOTTALY
-</footer>
+<footer>nexus - not a gaming site TOTTALY</footer>
 
 <script>
 const frame = document.getElementById("gameFrame");
@@ -482,64 +239,283 @@ const frameWrap = document.getElementById("frameWrap");
 const player = document.getElementById("playerSection");
 const games = document.getElementById("games");
 const loading = document.getElementById("loading");
-const fullscreenButton = document.querySelector(".fullscreen-btn");
+const browserSection = document.getElementById("browserSection");
 
-function launchGame(name, url) {
+const browserAddress = document.getElementById("browserAddress");
+const browserWorkspace = document.getElementById("browserWorkspace");
+const browserTabbar = document.getElementById("browserTabbar");
+const browserViews = document.getElementById("browserViews");
+const browserFullscreenButton = document.getElementById("browserFullscreenButton");
+
+const PROXY_BASE = "https://nexusproxy.idakfda1.workers.dev/browse?url=";
+
+let browserTabs = [];
+let activeBrowserTabId = null;
+let nextBrowserTabId = 1;
+
+/* SECTION SWITCHING */
+
+function showSection(section) {
+  const isBrowser = section === "browser";
+
+  games.style.display = isBrowser ? "none" : "grid";
+  player.style.display = "none";
+  browserSection.style.display = isBrowser ? "block" : "none";
+
+  document.getElementById("gamesTab").classList.toggle("active", !isBrowser);
+  document.getElementById("browserTab").classList.toggle("active", isBrowser);
+
+  if (document.fullscreenElement) {
+    document.exitFullscreen();
+  }
+
+  if (isBrowser && browserTabs.length === 0) {
+    newBrowserTab(true);
+  }
+
+  window.scrollTo({top:0,behavior:"smooth"});
+}
+
+/* GAME PLAYER */
+
+function launchGame(name,url) {
+  document.getElementById("gamesTab").classList.add("active");
+  document.getElementById("browserTab").classList.remove("active");
+
   games.style.display = "none";
+  browserSection.style.display = "none";
   player.style.display = "block";
 
   document.getElementById("gameTitle").textContent = name;
 
   loading.classList.add("show");
-
+  frame.onload = () => loading.classList.remove("show");
   frame.src = url;
 
-  frame.onload = () => {
-    loading.classList.remove("show");
-  };
-
-  window.scrollTo({
-    top: 0,
-    behavior: "smooth"
-  });
+  window.scrollTo({top:0,behavior:"smooth"});
 }
 
 function closeGame() {
-  if (document.fullscreenElement) {
-    document.exitFullscreen();
-  }
+  if (document.fullscreenElement) document.exitFullscreen();
 
   frame.src = "about:blank";
-
   player.style.display = "none";
   games.style.display = "grid";
+  browserSection.style.display = "none";
+
+  document.getElementById("gamesTab").classList.add("active");
+  document.getElementById("browserTab").classList.remove("active");
 
   loading.classList.remove("show");
-
-  window.scrollTo({
-    top: 0,
-    behavior: "smooth"
-  });
+  window.scrollTo({top:0,behavior:"smooth"});
 }
 
-async function toggleFullscreen() {
+async function toggleGameFullscreen() {
   try {
     if (!document.fullscreenElement) {
       await frameWrap.requestFullscreen();
     } else {
       await document.exitFullscreen();
     }
-  } catch (error) {
-    alert("ur browser doesnt support fullscreen mode or just retry");
+  } catch {
+    alert("Fullscreen is not supported by this browser.");
   }
 }
 
-document.addEventListener("fullscreenchange", () => {
-  fullscreenButton.textContent = document.fullscreenElement
-    ? "exit fullscreen"
-    : "full screen";
+/* BROWSER ADDRESS HANDLING */
+
+function toBrowserTarget(input) {
+  const value = input.trim();
+
+  if (!value) return "https://www.bing.com/";
+
+  if (/^https?:\/\//i.test(value)) return value;
+
+  if (/^[\w.-]+\.[a-z]{2,}([/:?#]|$)/i.test(value)) {
+    return "https://" + value;
+  }
+
+  return "https://www.bing.com/search?q=" + encodeURIComponent(value);
+}
+
+function getActiveBrowserTab() {
+  return browserTabs.find(tab => tab.id === activeBrowserTabId);
+}
+
+/* CREATE NEW TAB */
+
+function newBrowserTab(loadHome = false) {
+  const id = nextBrowserTabId++;
+
+  const tab = {
+    id:id,
+    url:"about:blank",
+    frame:null,
+    button:null
+  };
+
+  const button = document.createElement("button");
+  button.className = "browser-tab";
+  button.innerHTML = `
+    <span class="tab-name">New tab</span>
+    <span class="tab-close">×</span>
+  `;
+
+  button.addEventListener("click",event => {
+    if (event.target.classList.contains("tab-close")) {
+      event.stopPropagation();
+      closeBrowserTab(id);
+    } else {
+      switchBrowserTab(id);
+    }
+  });
+
+  const iframe = document.createElement("iframe");
+  iframe.className = "browser-view";
+  iframe.title = "Nexus browser tab";
+  iframe.src = "about:blank";
+  iframe.setAttribute("sandbox","allow-forms allow-scripts allow-same-origin allow-downloads");
+  iframe.setAttribute("referrerpolicy","no-referrer");
+
+  tab.button = button;
+  tab.frame = iframe;
+
+  browserTabs.push(tab);
+
+  browserTabbar.insertBefore(
+    button,
+    browserTabbar.querySelector(".browser-add")
+  );
+
+  browserViews.appendChild(iframe);
+
+  switchBrowserTab(id);
+
+  if (loadHome) {
+    browserAddress.value = "https://www.bing.com/";
+    navigateBrowser();
+  } else {
+    browserAddress.value = "";
+    browserAddress.focus();
+  }
+}
+
+/* SWITCH TABS */
+
+function switchBrowserTab(id) {
+  activeBrowserTabId = id;
+
+  browserTabs.forEach(tab => {
+    const active = tab.id === id;
+    tab.button.classList.toggle("active",active);
+    tab.frame.classList.toggle("active",active);
+  });
+
+  const tab = getActiveBrowserTab();
+
+  if (tab) {
+    browserAddress.value = tab.url === "about:blank" ? "" : tab.url;
+  }
+}
+
+/* CLOSE TAB */
+
+function closeBrowserTab(id) {
+  const index = browserTabs.findIndex(tab => tab.id === id);
+  if (index === -1) return;
+
+  const [tab] = browserTabs.splice(index,1);
+
+  tab.frame.remove();
+  tab.button.remove();
+
+  if (browserTabs.length === 0) {
+    newBrowserTab(true);
+  } else if (activeBrowserTabId === id) {
+    const next = browserTabs[Math.min(index,browserTabs.length - 1)];
+    switchBrowserTab(next.id);
+  }
+}
+
+/* NAVIGATION */
+
+function navigateBrowser() {
+  const tab = getActiveBrowserTab();
+  if (!tab) return;
+
+  const target = toBrowserTarget(browserAddress.value);
+
+  tab.url = target;
+  browserAddress.value = target;
+
+  try {
+    tab.button.querySelector(".tab-name").textContent =
+      new URL(target).hostname;
+  } catch {
+    tab.button.querySelector(".tab-name").textContent = "Website";
+  }
+
+  tab.frame.src = PROXY_BASE + encodeURIComponent(target);
+}
+
+function browserHome() {
+  browserAddress.value = "https://www.bing.com/";
+  navigateBrowser();
+}
+
+function browserBack() {
+  const tab = getActiveBrowserTab();
+  if (tab) {
+    try {
+      tab.frame.contentWindow.history.back();
+    } catch {}
+  }
+}
+
+function browserForward() {
+  const tab = getActiveBrowserTab();
+  if (tab) {
+    try {
+      tab.frame.contentWindow.history.forward();
+    } catch {}
+  }
+}
+
+function browserReload() {
+  const tab = getActiveBrowserTab();
+  if (tab) {
+    try {
+      tab.frame.contentWindow.location.reload();
+    } catch {
+      navigateBrowser();
+    }
+  }
+}
+
+/* BROWSER FULLSCREEN */
+
+async function toggleBrowserFullscreen() {
+  try {
+    if (!document.fullscreenElement) {
+      await browserWorkspace.requestFullscreen();
+    } else {
+      await document.exitFullscreen();
+    }
+  } catch {
+    alert("Fullscreen is not supported by this browser.");
+  }
+}
+
+document.addEventListener("fullscreenchange",() => {
+  browserFullscreenButton.textContent =
+    document.fullscreenElement === browserWorkspace
+      ? "Exit full screen"
+      : "Full screen";
 });
 
+/* START WITH ONE BROWSER TAB */
+
+newBrowserTab(true);
 </script>
 
 </body>
