@@ -733,10 +733,10 @@ footer {
             <div class="browser-tabs" id="browserTabs"></div>
 
             <div class="browser-toolbar">
-                <button class="browser-icon" onclick="browserBack()" title="Back">←</button>
-                <button class="browser-icon" onclick="browserForward()" title="Forward">→</button>
-                <button class="browser-icon" onclick="browserReload()" title="Reload">↻</button>
-                <button class="browser-icon" onclick="browserHome()" title="Home">⌂</button>
+                <button class="browser-icon" onclick="browserBack()" title="Back">undo</button>
+                <button class="browser-icon" onclick="browserForward()" title="Forward">redo</button>
+                <button class="browser-icon" onclick="browserReload()" title="Reload">refresh</button>
+                <button class="browser-icon" onclick="browserHome()" title="Home">home</button>
 
                 <div class="address-wrap">
                     <input id="browserAddress"
@@ -1038,7 +1038,7 @@ function normalizeUrl(input) {
         if (value.includes(".") && !value.includes(" ")) {
             value = "https://" + value;
         } else {
-            value = "https://www.google.com/search?q=" +
+            value = "https://www.bing.com/search?q=" +
                 encodeURIComponent(value);
         }
     }
