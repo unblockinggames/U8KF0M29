@@ -1,521 +1,1197 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Nexus</title>
 
 <style>
-*{margin:0;padding:0;box-sizing:border-box}
-body{background:#08080b;color:white;font-family:Arial,sans-serif;min-height:100vh}
-header{height:75px;display:flex;align-items:center;justify-content:space-between;padding:0 6%;background:#101014;border-bottom:1px solid #292027}
-.logo{font-size:27px;font-weight:900;letter-spacing:3px}
-.logo span{color:#ed263d}
-.header-label{color:#999;font-size:12px;letter-spacing:2px}
-main{max-width:1450px;margin:auto;padding:35px 5%}
-.heading{margin-bottom:30px}
-.heading small{color:#ff4058;letter-spacing:4px;font-weight:bold}
-.heading h1{font-size:clamp(35px,5vw,55px);margin:12px 0}
-.heading h3{font-size:30px;margin-top:12px}
-.heading p{color:#999;font-size:14px}
-.site-tabs{display:flex;gap:10px;padding:18px 5% 0;max-width:1450px;margin:auto}
-.site-tab{border:1px solid #38232a;background:#15151b;color:#aaa;padding:11px 18px;border-radius:9px 9px 0 0;cursor:pointer;font-weight:bold}
-.site-tab.active{color:#fff;background:#ed263d;border-color:#ed263d}
-.games{display:grid;grid-template-columns:repeat(2,1fr);gap:22px}
-.game{height:280px;position:relative;overflow:hidden;border-radius:17px;border:1px solid #38232a;background-size:cover;background-position:center;cursor:pointer;transition:.3s}
-.game:hover{transform:translateY(-6px) scale(1.01);border-color:#ed263d;box-shadow:0 15px 40px #ed263d30}
-.game::before{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(0,0,0,.97),rgba(0,0,0,.08))}
-.game-info{position:absolute;bottom:23px;left:24px;right:24px;z-index:2}
-.game-info h2{font-size:25px;margin-bottom:7px}
-.game-info p{color:#ccc;font-size:12px;margin-bottom:16px}
-.play{display:inline-block;background:#ed263d;color:white;border:0;border-radius:7px;padding:12px 21px;font-size:12px;font-weight:bold;cursor:pointer}
-.play:hover{background:#ff5268}
-.geometrydash{background-image:url("https://tse4.mm.bing.net/th/id/OIP.NMqh5-JMSNJIn4p5VqTFWAAAAA?r=0&rs=1&pid=ImgDetMain&o=7&rm=3")}
-.baldi{background-image:url("https://cdn.akamai.steamstatic.com/steam/apps/1275890/ss_63c5546e4553448ec804181df440ee78b19e0133.1920x1080.jpg")}
-.gorilla{background-image:url("https://www.vice.com/wp-content/uploads/sites/2/2024/11/Gorilla-Tag-Monke-Waypoint.jpg?resize=2000%2C1028")}
-.leathalAPE{background-image:url("https://tse2.mm.bing.net/th/id/OIP.7OP_6Vln7xkOHO_d4EaBMgHaEK?r=0&rs=1&pid=ImgDetMain&o=7&rm=3")}
-.cuphead{background-image:url("https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/268910/ss_9f9f6f5d6e4a4a5d7a8f9b0c2d4e6f8a.1920x1080.jpg")}
-.deltarune{background-image:url("https://tse4.mm.bing.net/th/id/OIP.abUKVPSWcYqpvT1a3adO4wHaEK?r=0&rs=1&pid=ImgDetMain&o=7&rm=3")}
-.minecraft{background-image:url("https://eu-images.contentstack.com/v3/assets/blt740a130ae3c5d529/blt5ef4bf84b6908f30/67ace1e4cd588ec415104f7f/minecraft.jpg?width=1280&auto=webp&quality=95&format=jpg")}
-.gilla{background-image:url("https://playgamor.com/app/uploads/2026/12/gilla-vrgame.jpg")}
-.gta5{background-image:url("https://tse2.mm.bing.net/th/id/OIP.P7W6XR0rB1MWKWDM6saA2gHaEK?r=0&rs=1&pid=ImgDetMain&o=7&rm=3")}
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
 
-/* Game player */
-#playerSection{display:none;margin-top:35px}
-.player-top{display:flex;align-items:center;justify-content:space-between;gap:15px;flex-wrap:wrap;margin-bottom:15px}
-.player-top h2{font-size:22px}
-.player-buttons{display:flex;gap:9px;flex-wrap:wrap}
-.back-btn,.fullscreen-btn{border:1px solid #444;background:#17171d;color:white;padding:11px 15px;border-radius:7px;cursor:pointer;font-size:12px}
-.frame-wrap{position:relative;width:100%;height:75vh;min-height:450px;background:#000;border:1px solid #3a2028;border-radius:12px;overflow:hidden}
-.frame-wrap:fullscreen{width:100%;height:100%;border:0;border-radius:0}
-#gameFrame{width:100%;height:100%;border:0;display:block}
-.loading{position:absolute;inset:0;display:none;align-items:center;justify-content:center;flex-direction:column;gap:14px;background:#08080b;z-index:3;pointer-events:none}
-.loading.show{display:flex}
-.spinner{width:37px;height:37px;border:3px solid #333;border-top-color:#ed263d;border-radius:50%;animation:spin .8s linear infinite}
-@keyframes spin{to{transform:rotate(360deg)}}
-.loading span,.notice{color:#aaa;font-size:12px}
-.notice{margin-top:12px;line-height:1.6}
+:root {
+    --bg: #08080b;
+    --panel: #101014;
+    --panel2: #17171d;
+    --red: #ed263d;
+    --red2: #ff5268;
+    --text: #fff;
+    --muted: #999;
+}
 
-/* Browser */
-#browserSection{display:none;padding:28px 0 45px}
-.browser-toolbar{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
-.browser-toolbar input{flex:1;min-width:180px;background:#15151b;color:white;border:1px solid #444;border-radius:8px;padding:12px 14px;outline:none}
-.browser-toolbar button,.browser-add{background:#17171d;color:white;border:1px solid #444;border-radius:8px;padding:10px 14px;cursor:pointer}
-.browser-toolbar button:hover,.browser-add:hover{border-color:#ed263d}
-#browserWorkspace{border:1px solid #3a2028;border-radius:12px;overflow:hidden;background:#09090d}
-.browser-tabbar{display:flex;align-items:center;gap:7px;padding:8px;background:#111116;overflow-x:auto}
-.browser-tab{display:flex;align-items:center;gap:10px;min-width:115px;max-width:210px;padding:10px 12px;border:1px solid #383039;border-radius:8px;background:#1a191f;color:#bbb;cursor:pointer}
-.browser-tab.active{background:#ed263d;border-color:#ed263d;color:white}
-.tab-name{overflow:hidden;text-overflow:ellipsis;flex:1;white-space:nowrap}
-.tab-close{background:transparent;border:0;color:inherit;cursor:pointer;font-size:17px}
-.browser-add{font-size:20px;padding:5px 13px;flex-shrink:0}
-.browser-views{position:relative;height:75vh;min-height:450px;background:#000}
-.browser-view{position:absolute;inset:0;width:100%;height:100%;border:0;background:white;display:none}
-.browser-view.active{display:block}
-#browserWorkspace:fullscreen{width:100%;height:100%;border:0;border-radius:0;display:flex;flex-direction:column}
-#browserWorkspace:fullscreen .browser-views{flex:1;height:auto;min-height:0}
-.browser-note{color:#888;font-size:11px;line-height:1.6;margin-top:10px}
-footer{text-align:center;padding:30px;color:#555;font-size:11px}
+body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: Arial, sans-serif;
+    min-height: 100vh;
+    overflow-x: hidden;
+}
 
-@media(max-width:700px){
- .games{grid-template-columns:1fr}
- .game{height:240px}
- main{padding:30px 17px}
- .frame-wrap{height:65vh;min-height:350px}
- .player-top{align-items:flex-start;flex-direction:column}
- .site-tabs{padding-left:17px;padding-right:17px}
- .browser-views{height:65vh;min-height:350px}
+body.intro-active {
+    overflow: hidden;
+}
+
+/* MATRIX INTRO */
+#matrixIntro {
+    position: fixed;
+    inset: 0;
+    z-index: 999999;
+    background: #030000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    opacity: 1;
+    visibility: visible;
+    transition: opacity 1.2s ease, visibility 1.2s ease;
+}
+
+#matrixIntro.fade-out {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+}
+
+#matrixCanvas {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+}
+
+.matrix-center {
+    position: relative;
+    z-index: 2;
+    text-align: center;
+    animation: matrixAppear 1.5s ease both;
+}
+
+.matrix-title {
+    font-size: clamp(55px, 12vw, 110px);
+    font-weight: 900;
+    letter-spacing: 12px;
+    color: #ed263d;
+    text-shadow:
+        0 0 10px #ed263d,
+        0 0 25px #ed263d,
+        0 0 55px #ff263f;
+    animation: titlePulse 2s ease-in-out infinite;
+}
+
+.matrix-subtitle {
+    margin-top: 18px;
+    font-size: 12px;
+    letter-spacing: 7px;
+    color: #ff8795;
+    text-shadow: 0 0 12px #ed263d;
+}
+
+@keyframes titlePulse {
+    0%, 100% { opacity: .85; }
+    50% { opacity: 1; }
+}
+
+@keyframes matrixAppear {
+    from {
+        opacity: 0;
+        transform: scale(.85);
+        filter: blur(12px);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1);
+        filter: blur(0);
+    }
+}
+
+/* HIDE SITE DURING INTRO */
+body.intro-active header,
+body.intro-active nav,
+body.intro-active main,
+body.intro-active footer {
+    opacity: 0;
+}
+
+header, nav, main, footer {
+    transition: opacity 1s ease;
+}
+
+/* HEADER */
+header {
+    height: 75px;
+    padding: 0 35px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: #101014;
+    border-bottom: 1px solid #24242b;
+    position: relative;
+    z-index: 10;
+}
+
+.logo {
+    font-size: 27px;
+    font-weight: 900;
+    letter-spacing: 1px;
+}
+
+.logo span {
+    color: var(--red);
+}
+
+nav {
+    display: flex;
+    gap: 10px;
+    padding: 15px 35px;
+    background: #0d0d11;
+    border-bottom: 1px solid #202027;
+}
+
+.nav-btn {
+    border: none;
+    outline: none;
+    background: transparent;
+    color: #aaa;
+    padding: 11px 20px;
+    border-radius: 9px;
+    font-size: 14px;
+    cursor: pointer;
+    transition: .25s ease;
+}
+
+.nav-btn:hover,
+.nav-btn.active {
+    color: white;
+    background: #281015;
+    box-shadow: inset 0 0 0 1px #66202c;
+}
+
+/* MAIN */
+main {
+    padding: 30px;
+    max-width: 1500px;
+    margin: auto;
+}
+
+.section {
+    display: none;
+    animation: sectionIn .4s ease;
+}
+
+.section.active {
+    display: block;
+}
+
+@keyframes sectionIn {
+    from {
+        opacity: 0;
+        transform: translateY(12px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.section-heading {
+    margin-bottom: 25px;
+}
+
+.section-heading h1 {
+    font-size: 30px;
+    margin-bottom: 8px;
+}
+
+.section-heading p {
+    color: var(--muted);
+    font-size: 14px;
+}
+
+/* GAME GRID */
+.games {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+    gap: 22px;
+}
+
+.game {
+    height: 220px;
+    position: relative;
+    overflow: hidden;
+    border-radius: 17px;
+    cursor: pointer;
+    background: #17171d;
+    border: 1px solid #292931;
+    transition: transform .3s ease, border-color .3s ease, box-shadow .3s ease;
+}
+
+.game:hover {
+    transform: translateY(-6px) scale(1.015);
+    border-color: var(--red);
+    box-shadow: 0 12px 35px #ed263d25;
+}
+
+.game img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform .5s ease;
+}
+
+.game:hover img {
+    transform: scale(1.08);
+}
+
+.game::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(transparent 25%, rgba(0,0,0,.9));
+}
+
+.game-info {
+    position: absolute;
+    z-index: 2;
+    bottom: 18px;
+    left: 18px;
+    right: 18px;
+}
+
+.game-info h3 {
+    font-size: 19px;
+    margin-bottom: 5px;
+}
+
+.game-info p {
+    font-size: 12px;
+    color: #ccc;
+}
+
+/* GAME PLAYER */
+#gamePlayer {
+    display: none;
+    animation: sectionIn .35s ease;
+}
+
+.player-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 15px;
+    flex-wrap: wrap;
+}
+
+.player-actions {
+    display: flex;
+    gap: 9px;
+}
+
+.action-btn {
+    border: 1px solid #34343c;
+    background: #17171d;
+    color: white;
+    padding: 10px 15px;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: .2s ease;
+}
+
+.action-btn:hover {
+    background: #351018;
+    border-color: var(--red);
+}
+
+#gameFrame {
+    width: 100%;
+    height: 75vh;
+    border: 1px solid #292931;
+    border-radius: 13px;
+    background: black;
+}
+
+.player-frame {
+    position: relative;
+}
+
+#gameLoading {
+    display: none;
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    background: #08080b;
+    align-items: center;
+    justify-content: center;
+    border-radius: 13px;
+    color: var(--red2);
+    font-size: 15px;
+}
+
+/* BROWSER */
+.browser-shell {
+    background: #101014;
+    border: 1px solid #292931;
+    border-radius: 14px;
+    overflow: hidden;
+}
+
+.browser-tabs {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    padding: 10px;
+    background: #0c0c10;
+    border-bottom: 1px solid #292931;
+    overflow-x: auto;
+}
+
+.browser-tab {
+    min-width: 120px;
+    max-width: 190px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background: #17171d;
+    color: #aaa;
+    padding: 10px 12px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 12px;
+    border: 1px solid transparent;
+    white-space: nowrap;
+}
+
+.browser-tab.active {
+    background: #281015;
+    color: white;
+    border-color: #66202c;
+}
+
+.browser-tab-name {
+    flex: 1;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.close-tab {
+    color: #999;
+    font-size: 16px;
+}
+
+.close-tab:hover {
+    color: white;
+}
+
+.new-tab {
+    min-width: 35px;
+    height: 35px;
+    border: none;
+    border-radius: 8px;
+    color: white;
+    background: #24242b;
+    cursor: pointer;
+    font-size: 20px;
+}
+
+.new-tab:hover {
+    background: var(--red);
+}
+
+.browser-toolbar {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 12px;
+    background: #141419;
+    border-bottom: 1px solid #292931;
+}
+
+.browser-icon {
+    height: 37px;
+    min-width: 37px;
+    border: none;
+    border-radius: 8px;
+    background: #222229;
+    color: white;
+    cursor: pointer;
+    font-size: 16px;
+    transition: .2s ease;
+}
+
+.browser-icon:hover {
+    background: #4a1720;
+}
+
+.address-wrap {
+    flex: 1;
+    display: flex;
+    min-width: 0;
+}
+
+#browserAddress {
+    width: 100%;
+    min-width: 0;
+    height: 38px;
+    padding: 0 13px;
+    border: 1px solid #33333b;
+    border-radius: 8px;
+    outline: none;
+    background: #08080b;
+    color: white;
+    font-size: 13px;
+}
+
+#browserAddress:focus {
+    border-color: var(--red);
+}
+
+.browser-options {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+    padding: 10px 13px;
+    color: #aaa;
+    font-size: 12px;
+    background: #101014;
+    border-bottom: 1px solid #292931;
+}
+
+.browser-options select {
+    background: #202027;
+    color: white;
+    border: 1px solid #393942;
+    border-radius: 6px;
+    padding: 6px 9px;
+    outline: none;
+}
+
+.browser-view {
+    position: relative;
+    height: 75vh;
+    min-height: 400px;
+    background: #08080b;
+    overflow: hidden;
+}
+
+.browser-frame {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    border: none;
+    background: white;
+    opacity: 0;
+    transform: translateY(8px) scale(.995);
+    transition: opacity .35s ease, transform .35s ease;
+    pointer-events: none;
+}
+
+.browser-frame.visible {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+    pointer-events: auto;
+}
+
+.browser-loading {
+    position: absolute;
+    inset: 0;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    background: #08080b;
+    color: var(--red2);
+    z-index: 3;
+    font-size: 14px;
+}
+
+.browser-loading.show {
+    display: flex;
+}
+
+.browser-empty {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    gap: 12px;
+    color: #777;
+    text-align: center;
+    pointer-events: none;
+}
+
+.browser-empty h2 {
+    color: #ddd;
+    font-size: 25px;
+}
+
+.browser-empty p {
+    font-size: 13px;
+}
+
+footer {
+    text-align: center;
+    color: #555;
+    padding: 25px;
+    font-size: 12px;
+}
+
+/* RESPONSIVE */
+@media(max-width: 650px) {
+    header {
+        padding: 0 18px;
+    }
+
+    nav {
+        padding: 12px 15px;
+    }
+
+    main {
+        padding: 20px 14px;
+    }
+
+    .games {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+    }
+
+    .game {
+        height: 165px;
+    }
+
+    .game-info {
+        left: 12px;
+        bottom: 12px;
+    }
+
+    .game-info h3 {
+        font-size: 15px;
+    }
+
+    .browser-toolbar {
+        flex-wrap: wrap;
+    }
+
+    .address-wrap {
+        order: 1;
+        flex-basis: 100%;
+    }
+
+    .browser-view {
+        height: 70vh;
+    }
+
+    #gameFrame {
+        height: 70vh;
+    }
 }
 </style>
 </head>
 
-<body>
+<body class="intro-active">
+
+<!-- MATRIX INTRO -->
+<div id="matrixIntro">
+    <canvas id="matrixCanvas"></canvas>
+    <div class="matrix-center">
+        <div class="matrix-title">nexus</div>
+        <div class="matrix-subtitle">gaming website</div>
+    </div>
+</div>
 
 <header>
-  <div class="logo">NEXUS</div>
-  <div class="header-label">best gaming site oat. XD</div>
+    <div class="logo">NEXUS</div>
 </header>
 
-<nav class="site-tabs">
-  <button class="site-tab active" id="gamesTab" onclick="showSection('games')">Games</button>
-  <button class="site-tab" id="browserTab" onclick="showSection('browser')">Browser</button>
+<nav>
+    <button class="nav-btn active" id="gamesNav" onclick="showSection('games')">Games</button>
+    <button class="nav-btn" id="browserNav" onclick="showSection('browser')">Browser</button>
 </nav>
 
 <main>
-  <div class="heading">
-    <small>NEXUS</small>
-    <h3>enjoy this gaming bs site :D</h3>
-  </div>
 
-  <div class="games" id="games">
+    <!-- GAMES -->
+    <section class="section active" id="gamesSection">
+        <div id="gameLibrary">
+            <div class="section-heading">
+                <h1>Game Library</h1>
+                <p>Choose a game to start playing.</p>
+            </div>
 
-    <div class="game geometrydash" onclick="launchGame('Geometry Dash','https://unblockinggames.github.io/Geometry-Dash/')">
-      <div class="game-info">
-        <h2>Geometry Dash</h2>
-        <p>Has nothing to do with geometry btw. LOL</p>
-        <button class="play">play</button>
-      </div>
-    </div>
+            <div class="games">
 
-    <div class="game baldi" onclick="launchGame('Baldi’s Basics','https://storage.boolonx.com/baldiweb/index.html')">
-      <div class="game-info">
-        <h2>Baldi's Basics</h2>
-        <p>so collect notebooks and escape the school</p>
-        <button class="play">play</button>
-      </div>
-    </div>
+                <div class="game" onclick="launchGame('https://unblockinggames.github.io/Geometry-Dash/','Geometry Dash')">
+                    <img src="https://images.unsplash.com/photo-1614294149010-950b698f72c0?auto=format&fit=crop&w=900&q=85" alt="Geometry Dash">
+                    <div class="game-info">
+                        <h3>Geometry Dash</h3>
+                        <p>Play now</p>
+                    </div>
+                </div>
 
-    <div class="game gorilla" onclick="launchGame('Gorilla Tag PC','https://gtagwebstorage.boolonx.com/index.html')">
-      <div class="game-info">
-        <h2>Gorilla Tag PC</h2>
-        <p>Climb, swing, and tag your friends.</p>
-        <button class="play">play</button>
-      </div>
-    </div>
+                <div class="game" onclick="launchGame('https://storage.boolonx.com/baldiweb/index.html','Baldi’s Basics')">
+                    <img src="https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1275890/header.jpg" alt="Baldi's Basics">
+                    <div class="game-info">
+                        <h3>Baldi's Basics</h3>
+                        <p>Play now</p>
+                    </div>
+                </div>
 
-    <div class="game leathalAPE" onclick="launchGame('Leathal APE','https://randomdevpler-lang.github.io/LeathalApe/')">
-      <div class="game-info">
-        <h2>Leathal Ape</h2>
-        <p>Just gtag fangame horror WORKING MULTIPLAYER</p>
-        <button class="play">play</button>
-      </div>
-    </div>
+                <div class="game" onclick="launchGame('https://gtagwebstorage.boolonx.com/index.html','Gorilla Tag PC')">
+                    <img src="https://images.unsplash.com/photo-1612287230202-1ff1d85d1bdf?auto=format&fit=crop&w=900&q=85" alt="Gorilla Tag">
+                    <div class="game-info">
+                        <h3>Gorilla Tag PC</h3>
+                        <p>Play now</p>
+                    </div>
+                </div>
 
-    <div class="game cuphead" onclick="launchGame('Cuphead','https://randomdevpler-lang.github.io/CupHead/')">
-      <div class="game-info">
-        <h2>Cuphead</h2>
-        <p>Fight your way through challenging bosses. TAKES A WHILE TO LOAD</p>
-        <button class="play">play</button>
-      </div>
-    </div>
+                <div class="game" onclick="launchGame('https://randomdevpler-lang.github.io/LeathalApe/','Leathal APE')">
+                    <img src="https://images.unsplash.com/photo-1535223289827-42f1e9919769?auto=format&fit=crop&w=900&q=85" alt="Leathal APE">
+                    <div class="game-info">
+                        <h3>Leathal APE</h3>
+                        <p>Play now</p>
+                    </div>
+                </div>
 
-    <div class="game deltarune" onclick="launchGame('Deltarune','https://byalvaro19.github.io/deltarune/')">
-      <div class="game-info">
-        <h2>Deltarune</h2>
-        <p>Explore and fight your way through Deltarune.</p>
-        <button class="play">play</button>
-      </div>
-    </div>
+                <div class="game" onclick="launchGame('https://randomdevpler-lang.github.io/CupHead/','Cuphead')">
+                    <img src="https://images.unsplash.com/photo-1550745165-9bc0b252726f?auto=format&fit=crop&w=900&q=85" alt="Cuphead">
+                    <div class="game-info">
+                        <h3>Cuphead</h3>
+                        <p>Play now</p>
+                    </div>
+                </div>
 
-    <div class="game minecraft" onclick="launchGame('Minecraft','https://sciencekids.online/minecraft/')">
-      <div class="game-info">
-        <h2>Minecraft</h2>
-        <p>Some blocky game with survival, creative or explore!</p>
-        <button class="play">play</button>
-      </div>
-    </div>
+                <div class="game" onclick="launchGame('https://byalvaro19.github.io/deltarune/','Deltarune')">
+                    <img src="https://images.unsplash.com/photo-1511512578047-dfb367046420?auto=format&fit=crop&w=900&q=85" alt="Deltarune">
+                    <div class="game-info">
+                        <h3>Deltarune</h3>
+                        <p>Play now</p>
+                    </div>
+                </div>
 
-    <div class="game gilla" onclick="launchGame('Gilla','https://gillawebxr.pages.dev/')">
-      <div class="game-info">
-        <h2>Gilla</h2>
-        <p>GILLA is a multiplayer VR horror game where you play as an ape.</p>
-        <button class="play">play</button>
-      </div>
-    </div>
+                <div class="game" onclick="launchGame('https://sciencekids.online/minecraft/','Minecraft')">
+                    <img src="https://images.unsplash.com/photo-1607513746994-51f730a44832?auto=format&fit=crop&w=900&q=85" alt="Minecraft">
+                    <div class="game-info">
+                        <h3>Minecraft</h3>
+                        <p>Play now</p>
+                    </div>
+                </div>
 
-    <div class="game gta5" onclick="launchGame('GTA 5','https://unblockinggames.github.io/SchoolKhan/')">
-      <div class="game-info">
-        <h2>Grand Theft Auto</h2>
-        <p>How should i even describe this?</p>
-        <button class="play">play</button>
-      </div>
-    </div>
+                <div class="game" onclick="launchGame('https://gillawebxr.pages.dev/','Gilla')">
+                    <img src="https://images.unsplash.com/photo-1493711662062-fa541adb3fc8?auto=format&fit=crop&w=900&q=85" alt="Gilla">
+                    <div class="game-info">
+                        <h3>Gilla</h3>
+                        <p>Play now</p>
+                    </div>
+                </div>
 
-  </div>
+                <div class="game" onclick="launchGame('https://unblockinggames.github.io/SchoolKhan/','GTA 5')">
+                    <img src="https://images.unsplash.com/photo-1542751371-adc38448a05e?auto=format&fit=crop&w=900&q=85" alt="GTA 5">
+                    <div class="game-info">
+                        <h3>GTA 5</h3>
+                        <p>Play now</p>
+                    </div>
+                </div>
 
-  <section id="playerSection">
-    <div class="player-top">
-      <h2 id="gameTitle">Now Playing</h2>
-      <div class="player-buttons">
-        <button class="back-btn" onclick="closeGame()">return to library</button>
-        <button class="fullscreen-btn" onclick="toggleGameFullscreen()">full screen</button>
-      </div>
-    </div>
+            </div>
+        </div>
 
-    <div class="frame-wrap" id="frameWrap">
-      <div class="loading" id="loading">
-        <div class="spinner"></div>
-        <span>loading..</span>
-      </div>
-      <iframe id="gameFrame" src="about:blank" allow="fullscreen; autoplay; gamepad; keyboard-map" allowfullscreen></iframe>
-    </div>
+        <!-- GAME PLAYER -->
+        <div id="gamePlayer">
+            <div class="player-top">
+                <h2 id="gameTitle">Game</h2>
+                <div class="player-actions">
+                    <button class="action-btn" onclick="closeGame()">← Back</button>
+                    <button class="action-btn" onclick="fullscreenGame()">Fullscreen</button>
+                </div>
+            </div>
 
-    <p class="notice">if the game doesnt load, game is most likely not working or blocked, dw tho theres more games to play! :D</p>
-  </section>
+            <div class="player-frame">
+                <div id="gameLoading">Loading game...</div>
+                <iframe id="gameFrame"
+                    allow="autoplay; fullscreen; gamepad; clipboard-read; clipboard-write"
+                    allowfullscreen
+                    referrerpolicy="no-referrer">
+                </iframe>
+            </div>
+        </div>
+    </section>
 
-  <section id="browserSection">
-    <div class="heading">
-      <small>NEXUS BROWSER</small>
-      <h1>Browse the web</h1>
-      <p>Search Bing or enter a website address.</p>
-    </div>
+    <!-- BROWSER -->
+    <section class="section" id="browserSection">
+        <div class="section-heading">
+            <h1>Nexus Browser</h1>
+            <p>Browse websites inside Nexus.</p>
+        </div>
 
-    <div class="browser-toolbar">
-      <button onclick="browserBack()" title="Back">←</button>
-      <button onclick="browserForward()" title="Forward">→</button>
-      <button onclick="browserReload()" title="Reload">↻</button>
-      <input id="browserAddress" type="text" placeholder="Search Bing or enter a website URL" autocomplete="off" onkeydown="if(event.key==='Enter')navigateBrowser()">
-      <button onclick="navigateBrowser()">Go</button>
-      <button onclick="browserHome()">Home</button>
-      <button id="browserFullscreenButton" onclick="toggleBrowserFullscreen()">Full screen</button>
-    </div>
+        <div class="browser-shell">
+            <div class="browser-tabs" id="browserTabs"></div>
 
-    <div id="browserWorkspace">
-      <div class="browser-tabbar" id="browserTabbar">
-        <button class="browser-add" onclick="newBrowserTab()" title="New tab">+</button>
-      </div>
-      <div class="browser-views" id="browserViews"></div>
-    </div>
+            <div class="browser-toolbar">
+                <button class="browser-icon" onclick="browserBack()" title="Back">←</button>
+                <button class="browser-icon" onclick="browserForward()" title="Forward">→</button>
+                <button class="browser-icon" onclick="browserReload()" title="Reload">↻</button>
+                <button class="browser-icon" onclick="browserHome()" title="Home">⌂</button>
 
-    <p class="browser-note">Some websites block proxy access or embedding. Google may still show reCAPTCHA. Avoid signing into sensitive accounts through a third-party proxy.</p>
-  </section>
+                <div class="address-wrap">
+                    <input id="browserAddress"
+                        type="text"
+                        placeholder="Search or enter a website..."
+                        onkeydown="if(event.key==='Enter') navigateBrowser()">
+                </div>
+
+                <button class="browser-icon" onclick="browserFullscreen()" title="Fullscreen">⛶</button>
+            </div>
+
+            <div class="browser-options">
+                <label for="redirectMode">Redirect behavior:</label>
+                <select id="redirectMode">
+                    <option value="same">Open in same tab</option>
+                    <option value="new">Open in new tab</option>
+                </select>
+            </div>
+
+            <div class="browser-view" id="browserView">
+                <div class="browser-empty" id="browserEmpty">
+                    <h2>NEXUS</h2>
+                    <p>Enter a website above to get started.</p>
+                </div>
+                <div class="browser-loading" id="browserLoading">Loading website...</div>
+            </div>
+        </div>
+    </section>
+
 </main>
 
-<footer>nexus - not a gaming site TOTTALY</footer>
+<footer>NEXUS</footer>
 
 <script>
-const frame = document.getElementById("gameFrame");
-const frameWrap = document.getElementById("frameWrap");
-const player = document.getElementById("playerSection");
-const games = document.getElementById("games");
-const loading = document.getElementById("loading");
-const browserSection = document.getElementById("browserSection");
+/* MATRIX INTRO */
+const matrixCanvas = document.getElementById("matrixCanvas");
+const matrixCtx = matrixCanvas.getContext("2d");
+const matrixIntro = document.getElementById("matrixIntro");
 
-const browserAddress = document.getElementById("browserAddress");
-const browserWorkspace = document.getElementById("browserWorkspace");
-const browserTabbar = document.getElementById("browserTabbar");
-const browserViews = document.getElementById("browserViews");
-const browserFullscreenButton = document.getElementById("browserFullscreenButton");
+const matrixChars =
+    "アカサタナハマヤラワ0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZアイウエオ";
 
-const PROXY_BASE = "https://nexusproxy.idakfda1.workers.dev/browse?url=";
+const matrixFontSize = 17;
+let matrixColumns = [];
+let matrixWidth = 0;
+let matrixHeight = 0;
+let matrixAnimation;
 
-let browserTabs = [];
-let activeBrowserTabId = null;
-let nextBrowserTabId = 1;
+function resizeMatrix() {
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
 
-/* SECTION SWITCHING */
+    matrixWidth = window.innerWidth;
+    matrixHeight = window.innerHeight;
 
-function showSection(section) {
-  const isBrowser = section === "browser";
+    matrixCanvas.width = matrixWidth * dpr;
+    matrixCanvas.height = matrixHeight * dpr;
 
-  games.style.display = isBrowser ? "none" : "grid";
-  player.style.display = "none";
-  browserSection.style.display = isBrowser ? "block" : "none";
+    matrixCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
 
-  document.getElementById("gamesTab").classList.toggle("active", !isBrowser);
-  document.getElementById("browserTab").classList.toggle("active", isBrowser);
+    const count = Math.ceil(matrixWidth / matrixFontSize);
 
-  if (document.fullscreenElement) {
-    document.exitFullscreen();
-  }
-
-  if (isBrowser && browserTabs.length === 0) {
-    newBrowserTab(true);
-  }
-
-  window.scrollTo({top:0,behavior:"smooth"});
+    matrixColumns = Array.from(
+        { length: count },
+        () => Math.random() * -100
+    );
 }
 
+function drawMatrix() {
+    matrixCtx.fillStyle = "rgba(3, 0, 0, 0.16)";
+    matrixCtx.fillRect(0, 0, matrixWidth, matrixHeight);
+
+    matrixCtx.font = matrixFontSize + "px monospace";
+
+    for (let i = 0; i < matrixColumns.length; i++) {
+        const char = matrixChars[
+            Math.floor(Math.random() * matrixChars.length)
+        ];
+
+        const x = i * matrixFontSize;
+        const y = matrixColumns[i] * matrixFontSize;
+
+        matrixCtx.fillStyle =
+            Math.random() > 0.97 ? "#ff8795" : "#ed263d";
+
+        matrixCtx.shadowColor = "#ff263f";
+        matrixCtx.shadowBlur = 9;
+        matrixCtx.fillText(char, x, y);
+        matrixCtx.shadowBlur = 0;
+
+        if (y > matrixHeight && Math.random() > 0.975) {
+            matrixColumns[i] = 0;
+        } else {
+            matrixColumns[i] += 0.35;
+        }
+    }
+
+    matrixAnimation = requestAnimationFrame(drawMatrix);
+}
+
+resizeMatrix();
+drawMatrix();
+window.addEventListener("resize", resizeMatrix);
+
+/* SHOW NEXUS AFTER 3 SECONDS */
+setTimeout(() => {
+    matrixIntro.classList.add("fade-out");
+    document.body.classList.remove("intro-active");
+
+    setTimeout(() => {
+        cancelAnimationFrame(matrixAnimation);
+        matrixIntro.remove();
+    }, 1300);
+}, 3000);
+
+
+/* MAIN NAVIGATION */
+function showSection(section) {
+    document.querySelectorAll(".section").forEach(el => {
+        el.classList.remove("active");
+    });
+
+    document.querySelectorAll(".nav-btn").forEach(el => {
+        el.classList.remove("active");
+    });
+
+    if (section === "games") {
+        document.getElementById("gamesSection").classList.add("active");
+        document.getElementById("gamesNav").classList.add("active");
+    } else {
+        document.getElementById("browserSection").classList.add("active");
+        document.getElementById("browserNav").classList.add("active");
+    }
+}
+
+
 /* GAME PLAYER */
+const gameFrame = document.getElementById("gameFrame");
 
-function launchGame(name,url) {
-  document.getElementById("gamesTab").classList.add("active");
-  document.getElementById("browserTab").classList.remove("active");
+function launchGame(url, title) {
+    document.getElementById("gameLibrary").style.display = "none";
+    document.getElementById("gamePlayer").style.display = "block";
+    document.getElementById("gameTitle").textContent = title;
 
-  games.style.display = "none";
-  browserSection.style.display = "none";
-  player.style.display = "block";
+    const loading = document.getElementById("gameLoading");
+    loading.style.display = "flex";
 
-  document.getElementById("gameTitle").textContent = name;
+    gameFrame.src = url;
 
-  loading.classList.add("show");
-  frame.onload = () => loading.classList.remove("show");
-  frame.src = url;
-
-  window.scrollTo({top:0,behavior:"smooth"});
+    gameFrame.onload = () => {
+        loading.style.display = "none";
+    };
 }
 
 function closeGame() {
-  if (document.fullscreenElement) document.exitFullscreen();
-
-  frame.src = "about:blank";
-  player.style.display = "none";
-  games.style.display = "grid";
-  browserSection.style.display = "none";
-
-  document.getElementById("gamesTab").classList.add("active");
-  document.getElementById("browserTab").classList.remove("active");
-
-  loading.classList.remove("show");
-  window.scrollTo({top:0,behavior:"smooth"});
+    gameFrame.src = "about:blank";
+    document.getElementById("gamePlayer").style.display = "none";
+    document.getElementById("gameLibrary").style.display = "block";
 }
 
-async function toggleGameFullscreen() {
-  try {
-    if (!document.fullscreenElement) {
-      await frameWrap.requestFullscreen();
-    } else {
-      await document.exitFullscreen();
+function fullscreenGame() {
+    if (gameFrame.requestFullscreen) {
+        gameFrame.requestFullscreen();
     }
-  } catch {
-    alert("Fullscreen is not supported by this browser.");
-  }
 }
 
-/* BROWSER ADDRESS HANDLING */
 
-function toBrowserTarget(input) {
-  const value = input.trim();
+/* BROWSER */
+const PROXY_BASE =
+    "https://nexusproxy.idakfda1.workers.dev/browse?url=";
 
-  if (!value) return "https://www.bing.com/";
+const browserTabs = [];
+let activeBrowserTabId = null;
+let nextBrowserTabId = 1;
 
-  if (/^https?:\/\//i.test(value)) return value;
+const browserView = document.getElementById("browserView");
+const browserTabsElement = document.getElementById("browserTabs");
+const browserAddress = document.getElementById("browserAddress");
+const browserLoading = document.getElementById("browserLoading");
+const browserEmpty = document.getElementById("browserEmpty");
 
-  if (/^[\w.-]+\.[a-z]{2,}([/:?#]|$)/i.test(value)) {
-    return "https://" + value;
-  }
+function createBrowserTab(url = "") {
+    const tab = {
+        id: nextBrowserTabId++,
+        url: "",
+        history: [],
+        historyIndex: -1,
+        iframe: document.createElement("iframe"),
+        title: "New Tab"
+    };
 
-  return "https://www.bing.com/search?q=" + encodeURIComponent(value);
-}
+    tab.iframe.className = "browser-frame";
+    tab.iframe.allow =
+        "autoplay; fullscreen; clipboard-read; clipboard-write; gamepad";
+    tab.iframe.allowFullscreen = true;
+    tab.iframe.referrerPolicy = "no-referrer";
 
-function getActiveBrowserTab() {
-  return browserTabs.find(tab => tab.id === activeBrowserTabId);
-}
+    browserView.appendChild(tab.iframe);
+    browserTabs.push(tab);
 
-/* CREATE NEW TAB */
+    activeBrowserTabId = tab.id;
+    renderBrowserTabs();
+    switchBrowserTab(tab.id);
 
-function newBrowserTab(loadHome = false) {
-  const id = nextBrowserTabId++;
-
-  const tab = {
-    id:id,
-    url:"about:blank",
-    frame:null,
-    button:null
-  };
-
-  const button = document.createElement("button");
-  button.className = "browser-tab";
-  button.innerHTML = `
-    <span class="tab-name">New tab</span>
-    <span class="tab-close">×</span>
-  `;
-
-  button.addEventListener("click",event => {
-    if (event.target.classList.contains("tab-close")) {
-      event.stopPropagation();
-      closeBrowserTab(id);
-    } else {
-      switchBrowserTab(id);
+    if (url) {
+        loadIntoTab(tab, url);
     }
-  });
 
-  const iframe = document.createElement("iframe");
-  iframe.className = "browser-view";
-  iframe.title = "Nexus browser tab";
-  iframe.src = "about:blank";
-  iframe.setAttribute("sandbox","allow-forms allow-scripts allow-same-origin allow-downloads");
-  iframe.setAttribute("referrerpolicy","no-referrer");
-
-  tab.button = button;
-  tab.frame = iframe;
-
-  browserTabs.push(tab);
-
-  browserTabbar.insertBefore(
-    button,
-    browserTabbar.querySelector(".browser-add")
-  );
-
-  browserViews.appendChild(iframe);
-
-  switchBrowserTab(id);
-
-  if (loadHome) {
-    browserAddress.value = "https://www.bing.com/";
-    navigateBrowser();
-  } else {
-    browserAddress.value = "";
-    browserAddress.focus();
-  }
+    return tab;
 }
 
-/* SWITCH TABS */
+function renderBrowserTabs() {
+    browserTabsElement.innerHTML = "";
+
+    browserTabs.forEach(tab => {
+        const tabElement = document.createElement("div");
+
+        tabElement.className =
+            "browser-tab" +
+            (tab.id === activeBrowserTabId ? " active" : "");
+
+        const name = document.createElement("span");
+        name.className = "browser-tab-name";
+        name.textContent = tab.title;
+
+        const close = document.createElement("span");
+        close.className = "close-tab";
+        close.textContent = "×";
+
+        close.onclick = event => {
+            event.stopPropagation();
+            closeBrowserTab(tab.id);
+        };
+
+        tabElement.appendChild(name);
+        tabElement.appendChild(close);
+
+        tabElement.onclick = () => switchBrowserTab(tab.id);
+
+        browserTabsElement.appendChild(tabElement);
+    });
+
+    const addButton = document.createElement("button");
+    addButton.className = "new-tab";
+    addButton.textContent = "+";
+    addButton.title = "New tab";
+    addButton.onclick = () => createBrowserTab();
+
+    browserTabsElement.appendChild(addButton);
+}
+
+function getActiveTab() {
+    return browserTabs.find(tab => tab.id === activeBrowserTabId);
+}
 
 function switchBrowserTab(id) {
-  activeBrowserTabId = id;
+    const tab = browserTabs.find(tab => tab.id === id);
+    if (!tab) return;
 
-  browserTabs.forEach(tab => {
-    const active = tab.id === id;
-    tab.button.classList.toggle("active",active);
-    tab.frame.classList.toggle("active",active);
-  });
+    activeBrowserTabId = id;
 
-  const tab = getActiveBrowserTab();
+    browserTabs.forEach(item => {
+        item.iframe.classList.toggle("visible", item.id === id);
+    });
 
-  if (tab) {
-    browserAddress.value = tab.url === "about:blank" ? "" : tab.url;
-  }
+    browserAddress.value = tab.url || "";
+    browserEmpty.style.display = tab.url ? "none" : "flex";
+
+    renderBrowserTabs();
 }
-
-/* CLOSE TAB */
 
 function closeBrowserTab(id) {
-  const index = browserTabs.findIndex(tab => tab.id === id);
-  if (index === -1) return;
+    const index = browserTabs.findIndex(tab => tab.id === id);
+    if (index === -1) return;
 
-  const [tab] = browserTabs.splice(index,1);
+    browserTabs[index].iframe.remove();
+    browserTabs.splice(index, 1);
 
-  tab.frame.remove();
-  tab.button.remove();
+    if (browserTabs.length === 0) {
+        createBrowserTab();
+        return;
+    }
 
-  if (browserTabs.length === 0) {
-    newBrowserTab(true);
-  } else if (activeBrowserTabId === id) {
-    const next = browserTabs[Math.min(index,browserTabs.length - 1)];
-    switchBrowserTab(next.id);
-  }
+    if (activeBrowserTabId === id) {
+        const next = browserTabs[Math.max(0, index - 1)];
+        switchBrowserTab(next.id);
+    } else {
+        renderBrowserTabs();
+    }
 }
 
-/* NAVIGATION */
+function normalizeUrl(input) {
+    let value = input.trim();
+
+    if (!value) return null;
+
+    if (!/^https?:\/\//i.test(value)) {
+        if (value.includes(".") && !value.includes(" ")) {
+            value = "https://" + value;
+        } else {
+            value = "https://www.google.com/search?q=" +
+                encodeURIComponent(value);
+        }
+    }
+
+    try {
+        const parsed = new URL(value);
+
+        if (!["http:", "https:"].includes(parsed.protocol)) {
+            return null;
+        }
+
+        return parsed.href;
+    } catch {
+        return null;
+    }
+}
+
+function toBrowserTarget(url) {
+    return PROXY_BASE + encodeURIComponent(url);
+}
+
+function loadIntoTab(tab, url, addHistory = true) {
+    if (!tab || !url) return;
+
+    const normalized = normalizeUrl(url);
+    if (!normalized) {
+        alert("Please enter a valid website address.");
+        return;
+    }
+
+    tab.url = normalized;
+    tab.title = new URL(normalized).hostname;
+
+    if (addHistory) {
+        tab.history = tab.history.slice(0, tab.historyIndex + 1);
+        tab.history.push(normalized);
+        tab.historyIndex = tab.history.length - 1;
+    }
+
+    if (tab.id === activeBrowserTabId) {
+        browserAddress.value = normalized;
+        browserEmpty.style.display = "none";
+        browserLoading.classList.add("show");
+    }
+
+    tab.iframe.onload = () => {
+        if (tab.id === activeBrowserTabId) {
+            browserLoading.classList.remove("show");
+        }
+    };
+
+    tab.iframe.src = toBrowserTarget(normalized);
+
+    renderBrowserTabs();
+}
 
 function navigateBrowser() {
-  const tab = getActiveBrowserTab();
-  if (!tab) return;
+    const tab = getActiveTab();
+    if (!tab) return;
 
-  const target = toBrowserTarget(browserAddress.value);
-
-  tab.url = target;
-  browserAddress.value = target;
-
-  try {
-    tab.button.querySelector(".tab-name").textContent =
-      new URL(target).hostname;
-  } catch {
-    tab.button.querySelector(".tab-name").textContent = "Website";
-  }
-
-  tab.frame.src = PROXY_BASE + encodeURIComponent(target);
-}
-
-function browserHome() {
-  browserAddress.value = "https://www.bing.com/";
-  navigateBrowser();
+    loadIntoTab(tab, browserAddress.value);
 }
 
 function browserBack() {
-  const tab = getActiveBrowserTab();
-  if (tab) {
-    try {
-      tab.frame.contentWindow.history.back();
-    } catch {}
-  }
+    const tab = getActiveTab();
+    if (!tab || tab.historyIndex <= 0) return;
+
+    tab.historyIndex--;
+    loadIntoTab(tab, tab.history[tab.historyIndex], false);
 }
 
 function browserForward() {
-  const tab = getActiveBrowserTab();
-  if (tab) {
-    try {
-      tab.frame.contentWindow.history.forward();
-    } catch {}
-  }
+    const tab = getActiveTab();
+    if (!tab || tab.historyIndex >= tab.history.length - 1) return;
+
+    tab.historyIndex++;
+    loadIntoTab(tab, tab.history[tab.historyIndex], false);
 }
 
 function browserReload() {
-  const tab = getActiveBrowserTab();
-  if (tab) {
+    const tab = getActiveTab();
+    if (!tab || !tab.url) return;
+
+    tab.iframe.src = toBrowserTarget(tab.url);
+    browserLoading.classList.add("show");
+}
+
+function browserHome() {
+    const tab = getActiveTab();
+    if (!tab) return;
+
+    tab.url = "";
+    tab.title = "New Tab";
+    tab.history = [];
+    tab.historyIndex = -1;
+    tab.iframe.src = "about:blank";
+
+    browserAddress.value = "";
+    browserEmpty.style.display = "flex";
+    browserLoading.classList.remove("show");
+
+    renderBrowserTabs();
+}
+
+function browserFullscreen() {
+    const tab = getActiveTab();
+    if (!tab) return;
+
+    if (tab.iframe.requestFullscreen) {
+        tab.iframe.requestFullscreen();
+    }
+}
+
+
+/* REDIRECT MESSAGE SUPPORT */
+window.addEventListener("message", event => {
+    const data = event.data;
+
+    if (!data || data.type !== "NEXUS_REDIRECT" || !data.url) {
+        return;
+    }
+
+    let redirectUrl;
+
     try {
-      tab.frame.contentWindow.location.reload();
+        redirectUrl = new URL(data.url, event.origin);
+
+        if (!["http:", "https:"].includes(redirectUrl.protocol)) {
+            return;
+        }
     } catch {
-      navigateBrowser();
+        return;
     }
-  }
-}
 
-/* BROWSER FULLSCREEN */
-
-async function toggleBrowserFullscreen() {
-  try {
-    if (!document.fullscreenElement) {
-      await browserWorkspace.requestFullscreen();
-    } else {
-      await document.exitFullscreen();
-    }
-  } catch {
-    alert("Fullscreen is not supported by this browser.");
-  }
-}
-
-document.addEventListener("fullscreenchange",() => {
-  browserFullscreenButton.textContent =
-    document.fullscreenElement === browserWorkspace
-      ? "Exit full screen"
-      : "Full screen";
+    handleRedirect(redirectUrl.href);
 });
 
-/* START WITH ONE BROWSER TAB */
+function handleRedirect(url) {
+    const mode = document.getElementById("redirectMode").value;
 
-newBrowserTab(true);
+    if (mode === "new") {
+        createBrowserTab(url);
+    } else {
+        const tab = getActiveTab();
+
+        if (tab) {
+            loadIntoTab(tab, url);
+        } else {
+            createBrowserTab(url);
+        }
+    }
+}
+
+
+/* START WITH ONE EMPTY BROWSER TAB */
+createBrowserTab();
 </script>
 
 </body>
